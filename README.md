@@ -13,7 +13,8 @@
 > **Лабораторна робота №8:** [https://joshbuysell.github.io/it_college_web/lab8/](https://joshbuysell.github.io/it_college_web/lab8/)  
 > **Лабораторна робота №9:** [https://joshbuysell.github.io/it_college_web/lab9/dist/lab9/browser/](https://joshbuysell.github.io/it_college_web/lab9/dist/lab9/browser/)  
 > **Лабораторна робота №10 (Клієнт):** [https://joshbuysell.github.io/it_college_web/lab10/](https://joshbuysell.github.io/it_college_web/lab10/)  
-> **Лабораторна робота №10 (Live Render API):** [https://it-college-lab10.onrender.com/api/v1/todoItem](https://it-college-lab10.onrender.com/api/v1/todoItem)
+> **Лабораторна робота №10 (Live Render API):** [https://it-college-lab10.onrender.com/api/v1/todoItem](https://it-college-lab10.onrender.com/api/v1/todoItem)  
+> **Лабораторна робота №11 (Клієнт):** [https://joshbuysell.github.io/it_college_web/lab11/](https://joshbuysell.github.io/it_college_web/lab11/)
 
 ---
 
@@ -80,6 +81,11 @@ it_college_web/
 │   ├── package.json
 │   ├── data.js
 │   └── server.js
+├── lab11/                      # Лабораторна робота №11 (Express.js REST API CRUD, Swagger/OpenAPI)
+│   ├── index.html
+│   ├── package.json
+│   ├── data.js
+│   └── server.js
 └── README.md
 ```
 
@@ -128,5 +134,25 @@ npm run watch:lab3
   ```bash
   cd lab10
   npm start
+  ```
+
+---
+
+## Лабораторна робота №11: «Розробка REST API без бази з використанням Express.js»
+
+- **Тема:** Створення REST API з CRUD-операціями на Express.js та документування за допомогою Swagger / OpenAPI 3.0.
+- **Студент:** Цвик Віктор (КН-310, `userId: 28`)
+- **Ендпоінти API:**
+  - `GET /api/v1/todoItem` — отримати список завдань (`200 OK`)
+  - `GET /api/v1/todoItem/:id` — отримати одне завдання за ID (`200 OK` / `404 Not Found`)
+  - `POST /api/v1/todoItem` — створити нове завдання (`201 Created` / `400 Bad Request`)
+  - `PUT /api/v1/todoItem/:id` — повністю оновити завдання (`200 OK` / `400 Bad Request` / `404 Not Found`)
+  - `DELETE /api/v1/todoItem/:id` — видалити завдання (`204 No Content` / `404 Not Found`)
+  - `GET /api-docs` — інтерактивна документація Swagger UI
+- **Запуск локально:**
+  ```bash
+  cd lab11
+  npm install
+  npm run dev
   ```
 

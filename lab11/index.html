@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №11 — REST API на Express.js та Swagger</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .back-link {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+      opacity: 1;
+    }
+    .variant-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .variant-card h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 18px;
+      color: #312783;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .endpoint-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 8px;
+      min-width: 60px;
+      text-align: center;
+    }
+    .badge-get { background: #e0f2fe; color: #0284c7; }
+    .badge-post { background: #dcfce7; color: #16a34a; }
+    .badge-put { background: #fef3c7; color: #d97706; }
+    .badge-delete { background: #fee2e2; color: #dc2626; }
+    .badge-docs { background: #ede9fe; color: #6d28d9; }
+    .code-block {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    .endpoint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .endpoint-name {
+      font-family: monospace;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .btn-test {
+      background: #312783;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-test:hover {
+      background: #231b66;
+      transform: translateY(-1px);
+    }
+    .btn-test-alt {
+      background: #f8fafc;
+      color: #312783;
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-test-alt:hover {
+      background: #e2e8f0;
+    }
+    .btn-danger {
+      background: #dc2626;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    .api-preview {
+      margin-top: 15px;
+      display: none;
+    }
+    .api-preview.active {
+      display: block;
+    }
+    .instructions-list {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+    .instructions-list li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .server-switcher {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+    .server-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .id-input {
+      width: 72px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .payload-editor {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: #f8fafc;
+      color: #0f172a;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .status-badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #10b981;
+    }
+    .controls-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 12px;">
+        <a href="../index.html" class="back-link" style="margin-bottom: 0;">← На головну</a>
+        <a href="https://github.com/joshbuysell/it_college_web/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="back-link" style="margin-bottom: 0;">Код на GitHub ↗</a>
+      </div>
+      <h1>Лабораторна робота №11</h1>
+      <p class="subtitle">Розробка REST API без бази з використанням Express.js та Swagger</p>
+      <p class="author">Студент: <strong>Цвик Віктор</strong> | Група: <strong>КН-310</strong> (ID #28)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="variant-card">
+      <h2>1. Опис REST API та OpenAPI документації</h2>
+      <p>
+        У роботі реалізовано повноцінний CRUD REST API для ресурсу <strong><code>TodoItem</code></strong> на базі фреймворку
+        <strong>Express.js</strong> із тимчасовим збереженням даних у пам’яті процесу (<code>data.js</code>) та інтерактивною документацією
+        <strong>Swagger UI / OpenAPI 3.0</strong> (<code>swagger-jsdoc</code> + <code>swagger-ui-express</code>).
+      </p>
+      <ul class="instructions-list">
+        <li><strong>CRUD-маршрути:</strong> реалізовано <code>GET</code> (список та за ID), <code>POST</code> (створення з валідацією), <code>PUT</code> (повне оновлення зі збереженням <code>id</code> та <code>createdAt</code>) та <code>DELETE</code> (видалення зі статусом <code>204 No Content</code>).</li>
+        <li><strong>Валідація та HTTP-статуси:</strong> коректна обробка кодів <code>200</code>, <code>201</code>, <code>204</code>, <code>400</code> та <code>404</code>.</li>
+        <li><strong>Swagger UI:</strong> автоматична генерація OpenAPI-специфікації з JSDoc-коментарів <code>@openapi</code> за маршрутом <code>/api-docs</code>.</li>
+        <li><strong>Готовність до Render.com:</strong> динамічна адреса сервера через <code>process.env.RENDER_EXTERNAL_URL</code> та прив’язка до <code>0.0.0.0:${PORT}</code>.</li>
+      </ul>
+    </section>
+
+    <section class="variant-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+        <h2 style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">2. Інтерактивний тестер CRUD REST API</h2>
+        <span class="status-badge-live"><span class="dot-live"></span> Express + OpenAPI 3.0</span>
+      </div>
+
+      <div class="server-switcher">
+        <label for="serverUrl" style="font-size: 13px; font-weight: 600; color: #334155;">Адреса сервера:</label>
+        <input type="text" id="serverUrl" class="server-input" value="https://it-college-lab11.onrender.com" placeholder="https://...onrender.com або http://localhost:3000">
+        <button type="button" class="btn-test" style="background:#16a34a;" onclick="setPreset('https://it-college-lab11.onrender.com')">Render Cloud</button>
+        <button type="button" class="btn-test-alt" onclick="setPreset('http://localhost:3000')">Локальний</button>
+        <button type="button" class="btn-test" style="background:#6d28d9;" onclick="openSwagger()">Swagger UI (/api-docs) ↗</button>
+      </div>
+
+      <div class="endpoint-row">
+        <div>
+          <span class="endpoint-badge badge-get">GET</span>
+          <span class="endpoint-name">/api/v1/todoItem</span>
+          <span style="color: #64748b; font-size: 13px; margin-left: 8px;">— отримати всі завдання (200)</span>
+        </div>
+        <button class="btn-test" onclick="sendRequest('GET', '/api/v1/todoItem')">Виконати →</button>
+      </div>
+
+      <div class="endpoint-row">
+        <div>
+          <span class="endpoint-badge badge-get">GET</span>
+          <span class="endpoint-name">/api/v1/todoItem/:id</span>
+          <span style="color: #64748b; font-size: 13px; margin-left: 8px;">— отримати завдання за ID (200 / 404)</span>
+        </div>
+        <div class="controls-inline">
+          <label for="getId" style="font-size: 12px; color: #475569;">ID:</label>
+          <input type="text" id="getId" class="id-input" value="1">
+          <button class="btn-test" onclick="sendRequest('GET', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('getId').value.trim()))">Отримати →</button>
+        </div>
+      </div>
+
+      <div class="endpoint-row">
+        <div>
+          <span class="endpoint-badge badge-post">POST</span>
+          <span class="endpoint-name">/api/v1/todoItem</span>
+          <span style="color: #64748b; font-size: 13px; margin-left: 8px;">— створити нове завдання (201 / 400)</span>
+        </div>
+        <button class="btn-test" style="background:#16a34a;" onclick="sendRequest('POST', '/api/v1/todoItem', true)">Створити →</button>
+      </div>
+
+      <div class="endpoint-row">
+        <div>
+          <span class="endpoint-badge badge-put">PUT</span>
+          <span class="endpoint-name">/api/v1/todoItem/:id</span>
+          <span style="color: #64748b; font-size: 13px; margin-left: 8px;">— повністю оновити завдання (200 / 400 / 404)</span>
+        </div>
+        <div class="controls-inline">
+          <label for="putId" style="font-size: 12px; color: #475569;">ID:</label>
+          <input type="text" id="putId" class="id-input" value="1">
+          <button class="btn-test" style="background:#d97706;" onclick="sendRequest('PUT', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('putId').value.trim()), true)">Оновити →</button>
+        </div>
+      </div>
+
+      <div class="endpoint-row">
+        <div>
+          <span class="endpoint-badge badge-delete">DELETE</span>
+          <span class="endpoint-name">/api/v1/todoItem/:id</span>
+          <span style="color: #64748b; font-size: 13px; margin-left: 8px;">— видалити завдання (204 / 404)</span>
+        </div>
+        <div class="controls-inline">
+          <label for="deleteId" style="font-size: 12px; color: #475569;">ID:</label>
+          <input type="text" id="deleteId" class="id-input" value="1">
+          <button class="btn-test btn-danger" onclick="sendRequest('DELETE', '/api/v1/todoItem/' + encodeURIComponent(document.getElementById('deleteId').value.trim()))">Видалити →</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label for="requestBody" style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">JSON-тіло запиту (для POST / PUT):</label>
+        <textarea id="requestBody" class="payload-editor">{
+  "userId": 28,
+  "title": "Підготувати лабораторну роботу №11",
+  "description": "Перевірити CRUD-операції через Swagger UI",
+  "tag": "Навчання",
+  "deadline": "2026-12-20",
+  "isDone": false
+}</textarea>
+      </div>
+
+      <div id="previewBox" class="api-preview">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <h4 style="margin: 0; color: #312783;" id="statusHeader">Результат відповіді сервера:</h4>
+          <span id="timingBadge" style="font-size: 12px; color: #64748b;"></span>
+        </div>
+        <pre class="code-block" id="outputJson"></pre>
+      </div>
+    </section>
+
+    <section class="variant-card">
+      <h2>3. Запуск локально та розгортання на Render.com</h2>
+      <p><strong>Локальний запуск:</strong></p>
+      <div class="code-block"># Перехід у директорію lab11
+cd lab11
+
+# Встановлення залежностей (express, swagger-ui-express, swagger-jsdoc)
+npm install
+
+# Запуск у режимі розробки з автоперезавантаженням
+npm run dev
+
+# Інтерактивна документація Swagger UI
+# http://localhost:3000/api-docs</div>
+
+      <p style="margin-top: 16px;"><strong>Параметри Web Service на Render.com:</strong></p>
+      <ul class="instructions-list">
+        <li><strong>Repository:</strong> <code>joshbuysell/it_college_web</code> (гілка <code>main</code>)</li>
+        <li><strong>Root Directory:</strong> <code>lab11</code></li>
+        <li><strong>Build Command:</strong> <code>npm install</code></li>
+        <li><strong>Start Command:</strong> <code>npm start</code></li>
+        <li><strong>Swagger UI після деплою:</strong> <code>/api-docs</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Цвик Віктор (КН-310). <a href="../index.html">На головну</a> | <a href="https://github.com/joshbuysell/it_college_web" target="_blank">Репозиторій GitHub</a></p>
+    </div>
+  </footer>
+
+  <a href="https://github.com/joshbuysell/it_college_web/tree/main/lab11" target="_blank" rel="noopener noreferrer" class="github-fab" title="Вихідний код на GitHub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    <span>Код на GitHub</span>
+  </a>
+
+  <script>
+    function getBaseUrl() {
+      return document.getElementById('serverUrl').value.trim().replace(/\/$/, '');
+    }
+
+    function setPreset(url) {
+      document.getElementById('serverUrl').value = url;
+    }
+
+    function openSwagger() {
+      window.open(getBaseUrl() + '/api-docs', '_blank', 'noopener,noreferrer');
+    }
+
+    async function sendRequest(method, path, includeBody = false) {
+      const fullUrl = getBaseUrl() + path;
+      const box = document.getElementById('previewBox');
+      const out = document.getElementById('outputJson');
+      const statusH = document.getElementById('statusHeader');
+      const timingBadge = document.getElementById('timingBadge');
+
+      box.classList.add('active');
+      statusH.textContent = `${method} ${fullUrl}...`;
+      statusH.style.color = '#312783';
+      timingBadge.textContent = '';
+      out.textContent = '⏳ Виконання запиту...';
+
+      const options = {
+        method,
+        headers: { 'Accept': 'application/json' }
+      };
+
+      if (includeBody) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = document.getElementById('requestBody').value;
+      }
+
+      const t0 = performance.now();
+      try {
+        const response = await fetch(fullUrl, options);
+        const elapsed = Math.round(performance.now() - t0);
+        timingBadge.textContent = `Час: ${elapsed} мс | HTTP ${response.status} ${response.statusText}`;
+
+        if (response.status === 204) {
+          statusH.textContent = `Успіх! HTTP 204 No Content (видалено)`;
+          statusH.style.color = '#16a34a';
+          out.textContent = '(Тіло відповіді відсутнє — HTTP 204 No Content)';
+          return;
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+        const text = await response.text();
+        if (contentType.includes('application/json') && text) {
+          const data = JSON.parse(text);
+          statusH.textContent = response.ok
+            ? `Успіх! HTTP ${response.status} (JSON):`
+            : `Відповідь помилки HTTP ${response.status}:`;
+          statusH.style.color = response.ok ? '#16a34a' : '#d97706';
+          out.textContent = JSON.stringify(data, null, 2);
+        } else {
+          statusH.textContent = `Відповідь HTTP ${response.status}:`;
+          statusH.style.color = response.ok ? '#16a34a' : '#d97706';
+          out.textContent = text;
+        }
+      } catch (err) {
+        const elapsed = Math.round(performance.now() - t0);
+        statusH.textContent = 'Помилка підключення:';
+        statusH.style.color = '#dc2626';
+        timingBadge.textContent = `Час: ${elapsed} мс`;
+        out.textContent = `Не вдалося підключитися до ${fullUrl}\n\nПереконайтеся, що сервер запущено (npm run dev у lab11 або активний сервіс на Render).\nПомилка: ${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
