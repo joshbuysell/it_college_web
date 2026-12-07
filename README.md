@@ -14,7 +14,9 @@
 > **Лабораторна робота №9:** [https://joshbuysell.github.io/it_college_web/lab9/dist/lab9/browser/](https://joshbuysell.github.io/it_college_web/lab9/dist/lab9/browser/)  
 > **Лабораторна робота №10 (Клієнт):** [https://joshbuysell.github.io/it_college_web/lab10/](https://joshbuysell.github.io/it_college_web/lab10/)  
 > **Лабораторна робота №10 (Live Render API):** [https://it-college-lab10.onrender.com/api/v1/todoItem](https://it-college-lab10.onrender.com/api/v1/todoItem)  
-> **Лабораторна робота №11 (Клієнт):** [https://joshbuysell.github.io/it_college_web/lab11/](https://joshbuysell.github.io/it_college_web/lab11/)
+> **Лабораторна робота №11 (Клієнт):** [https://joshbuysell.github.io/it_college_web/lab11/](https://joshbuysell.github.io/it_college_web/lab11/)  
+> **Лабораторна робота №11 (Swagger UI на Render):** [https://it-college-lab11.onrender.com/api-docs](https://it-college-lab11.onrender.com/api-docs)  
+> **Лабораторна робота №11 (Live Render API):** [https://it-college-lab11.onrender.com/api/v1/todoItem](https://it-college-lab11.onrender.com/api/v1/todoItem)
 
 ---
 
@@ -149,6 +151,10 @@ npm run watch:lab3
   - `PUT /api/v1/todoItem/:id` — повністю оновити завдання (`200 OK` / `400 Bad Request` / `404 Not Found`)
   - `DELETE /api/v1/todoItem/:id` — видалити завдання (`204 No Content` / `404 Not Found`)
   - `GET /api-docs` — інтерактивна документація Swagger UI
+- **Хмарний хостинг (Render.com):**
+  - **Swagger UI:** [https://it-college-lab11.onrender.com/api-docs](https://it-college-lab11.onrender.com/api-docs)
+  - **Live URL:** [https://it-college-lab11.onrender.com](https://it-college-lab11.onrender.com)
+  - **API Endpoint:** [https://it-college-lab11.onrender.com/api/v1/todoItem](https://it-college-lab11.onrender.com/api/v1/todoItem)
 - **Запуск локально:**
   ```bash
   cd lab11

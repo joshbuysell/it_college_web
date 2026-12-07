@@ -321,7 +321,23 @@
     </section>
 
     <section class="variant-card">
-      <h2>3. Запуск локально та розгортання на Render.com</h2>
+      <h2>3. Статус розгортання на Render.com</h2>
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+          <span class="status-badge-live"><span class="dot-live"></span> Сервіс активний (Live)</span>
+          <span style="font-size: 13px; color: #166534; font-weight: 600;">Web Service: it-college-lab11</span>
+        </div>
+        <p style="margin: 6px 0; font-size: 14px; color: #1e293b;">
+          Інтерактивна документація Swagger UI: <a href="https://it-college-lab11.onrender.com/api-docs" target="_blank" rel="noopener noreferrer" style="color: #6d28d9; font-weight: 600; text-decoration: underline;">https://it-college-lab11.onrender.com/api-docs</a>
+        </p>
+        <p style="margin: 6px 0; font-size: 14px; color: #1e293b;">
+          Публічна адреса бекенду: <a href="https://it-college-lab11.onrender.com" target="_blank" rel="noopener noreferrer" style="color: #312783; font-weight: 600; text-decoration: underline;">https://it-college-lab11.onrender.com</a>
+        </p>
+        <p style="margin: 6px 0; font-size: 14px; color: #1e293b;">
+          REST API ендпоінт: <a href="https://it-college-lab11.onrender.com/api/v1/todoItem" target="_blank" rel="noopener noreferrer" style="color: #312783; font-weight: 600; text-decoration: underline;">https://it-college-lab11.onrender.com/api/v1/todoItem</a>
+        </p>
+      </div>
+
       <p><strong>Локальний запуск:</strong></p>
       <div class="code-block"># Перехід у директорію lab11
 cd lab11
@@ -334,15 +350,6 @@ npm run dev
 
 # Інтерактивна документація Swagger UI
 # http://localhost:3000/api-docs</div>
-
-      <p style="margin-top: 16px;"><strong>Параметри Web Service на Render.com:</strong></p>
-      <ul class="instructions-list">
-        <li><strong>Repository:</strong> <code>joshbuysell/it_college_web</code> (гілка <code>main</code>)</li>
-        <li><strong>Root Directory:</strong> <code>lab11</code></li>
-        <li><strong>Build Command:</strong> <code>npm install</code></li>
-        <li><strong>Start Command:</strong> <code>npm start</code></li>
-        <li><strong>Swagger UI після деплою:</strong> <code>/api-docs</code></li>
-      </ul>
     </section>
   </main>
 
@@ -428,6 +435,10 @@ npm run dev
         out.textContent = `Не вдалося підключитися до ${fullUrl}\n\nПереконайтеся, що сервер запущено (npm run dev у lab11 або активний сервіс на Render).\nПомилка: ${err.message}`;
       }
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      sendRequest('GET', '/api/v1/todoItem');
+    });
   </script>
 </body>
 </html>
